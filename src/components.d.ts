@@ -242,6 +242,49 @@ export namespace Components {
         "paymentTypes": string;
         "webshopId": string;
     }
+    interface EasycreditWidgetXxl {
+        /**
+          * the fixed purchase amount (Kaufbetrag); if omitted, a slider lets the customer choose the amount
+         */
+        "amount": number;
+        /**
+          * the step size of the amount slider
+          * @default 50
+         */
+        "amountStep": number;
+        /**
+          * the preselected amount of the slider, if no amount is given
+          * @default 1000
+         */
+        "defaultAmount": number;
+        /**
+          * if this option is set, interest flexibility is not considered in the calculation
+          * @default false
+         */
+        "disableFlexprice": boolean;
+        /**
+          * the heading of the calculator
+          * @default 'Entspannt finanzieren'
+         */
+        "heading": string;
+        /**
+          * where the product image is shown: 'inline' (small, next to the product name) or 'top' (large, above the calculator)
+          * @default 'inline'
+         */
+        "imagePosition": 'inline' | 'top';
+        /**
+          * the URL of a product image
+         */
+        "productImage": string;
+        /**
+          * the product name, shown together with the purchase amount
+         */
+        "productName": string;
+        /**
+          * the identifier of the webshop
+         */
+        "webshopId": string;
+    }
 }
 export interface EasycreditAccordionItemCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -439,6 +482,12 @@ declare global {
         prototype: HTMLEasycreditWidgetElement;
         new (): HTMLEasycreditWidgetElement;
     };
+    interface HTMLEasycreditWidgetXxlElement extends Components.EasycreditWidgetXxl, HTMLStencilElement {
+    }
+    var HTMLEasycreditWidgetXxlElement: {
+        prototype: HTMLEasycreditWidgetXxlElement;
+        new (): HTMLEasycreditWidgetXxlElement;
+    };
     interface HTMLElementTagNameMap {
         "easycredit-accordion": HTMLEasycreditAccordionElement;
         "easycredit-accordion-item": HTMLEasycreditAccordionItemElement;
@@ -462,6 +511,7 @@ declare global {
         "easycredit-merchant-status-widget": HTMLEasycreditMerchantStatusWidgetElement;
         "easycredit-modal": HTMLEasycreditModalElement;
         "easycredit-widget": HTMLEasycreditWidgetElement;
+        "easycredit-widget-xxl": HTMLEasycreditWidgetXxlElement;
     }
 }
 declare namespace LocalJSX {
@@ -687,6 +737,49 @@ declare namespace LocalJSX {
         "paymentTypes"?: string;
         "webshopId"?: string;
     }
+    interface EasycreditWidgetXxl {
+        /**
+          * the fixed purchase amount (Kaufbetrag); if omitted, a slider lets the customer choose the amount
+         */
+        "amount"?: number;
+        /**
+          * the step size of the amount slider
+          * @default 50
+         */
+        "amountStep"?: number;
+        /**
+          * the preselected amount of the slider, if no amount is given
+          * @default 1000
+         */
+        "defaultAmount"?: number;
+        /**
+          * if this option is set, interest flexibility is not considered in the calculation
+          * @default false
+         */
+        "disableFlexprice"?: boolean;
+        /**
+          * the heading of the calculator
+          * @default 'Entspannt finanzieren'
+         */
+        "heading"?: string;
+        /**
+          * where the product image is shown: 'inline' (small, next to the product name) or 'top' (large, above the calculator)
+          * @default 'inline'
+         */
+        "imagePosition"?: 'inline' | 'top';
+        /**
+          * the URL of a product image
+         */
+        "productImage"?: string;
+        /**
+          * the product name, shown together with the purchase amount
+         */
+        "productName"?: string;
+        /**
+          * the identifier of the webshop
+         */
+        "webshopId"?: string;
+    }
 
     interface EasycreditAccordionItemAttributes {
         "index": number;
@@ -784,6 +877,17 @@ declare namespace LocalJSX {
         "extended": boolean;
         "disableFlexprice": boolean;
     }
+    interface EasycreditWidgetXxlAttributes {
+        "webshopId": string;
+        "amount": number;
+        "productName": string;
+        "productImage": string;
+        "heading": string;
+        "imagePosition": 'inline' | 'top';
+        "defaultAmount": number;
+        "amountStep": number;
+        "disableFlexprice": boolean;
+    }
 
     interface IntrinsicElements {
         "easycredit-accordion": EasycreditAccordion;
@@ -808,6 +912,7 @@ declare namespace LocalJSX {
         "easycredit-merchant-status-widget": Omit<EasycreditMerchantStatusWidget, keyof EasycreditMerchantStatusWidgetAttributes> & { [K in keyof EasycreditMerchantStatusWidget & keyof EasycreditMerchantStatusWidgetAttributes]?: EasycreditMerchantStatusWidget[K] } & { [K in keyof EasycreditMerchantStatusWidget & keyof EasycreditMerchantStatusWidgetAttributes as `attr:${K}`]?: EasycreditMerchantStatusWidgetAttributes[K] } & { [K in keyof EasycreditMerchantStatusWidget & keyof EasycreditMerchantStatusWidgetAttributes as `prop:${K}`]?: EasycreditMerchantStatusWidget[K] };
         "easycredit-modal": Omit<EasycreditModal, keyof EasycreditModalAttributes> & { [K in keyof EasycreditModal & keyof EasycreditModalAttributes]?: EasycreditModal[K] } & { [K in keyof EasycreditModal & keyof EasycreditModalAttributes as `attr:${K}`]?: EasycreditModalAttributes[K] } & { [K in keyof EasycreditModal & keyof EasycreditModalAttributes as `prop:${K}`]?: EasycreditModal[K] };
         "easycredit-widget": Omit<EasycreditWidget, keyof EasycreditWidgetAttributes> & { [K in keyof EasycreditWidget & keyof EasycreditWidgetAttributes]?: EasycreditWidget[K] } & { [K in keyof EasycreditWidget & keyof EasycreditWidgetAttributes as `attr:${K}`]?: EasycreditWidgetAttributes[K] } & { [K in keyof EasycreditWidget & keyof EasycreditWidgetAttributes as `prop:${K}`]?: EasycreditWidget[K] };
+        "easycredit-widget-xxl": Omit<EasycreditWidgetXxl, keyof EasycreditWidgetXxlAttributes> & { [K in keyof EasycreditWidgetXxl & keyof EasycreditWidgetXxlAttributes]?: EasycreditWidgetXxl[K] } & { [K in keyof EasycreditWidgetXxl & keyof EasycreditWidgetXxlAttributes as `attr:${K}`]?: EasycreditWidgetXxlAttributes[K] } & { [K in keyof EasycreditWidgetXxl & keyof EasycreditWidgetXxlAttributes as `prop:${K}`]?: EasycreditWidgetXxl[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -836,6 +941,7 @@ declare module "@stencil/core" {
             "easycredit-merchant-status-widget": LocalJSX.IntrinsicElements["easycredit-merchant-status-widget"] & JSXBase.HTMLAttributes<HTMLEasycreditMerchantStatusWidgetElement>;
             "easycredit-modal": LocalJSX.IntrinsicElements["easycredit-modal"] & JSXBase.HTMLAttributes<HTMLEasycreditModalElement>;
             "easycredit-widget": LocalJSX.IntrinsicElements["easycredit-widget"] & JSXBase.HTMLAttributes<HTMLEasycreditWidgetElement>;
+            "easycredit-widget-xxl": LocalJSX.IntrinsicElements["easycredit-widget-xxl"] & JSXBase.HTMLAttributes<HTMLEasycreditWidgetXxlElement>;
         }
     }
 }

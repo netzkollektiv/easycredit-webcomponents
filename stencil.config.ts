@@ -19,7 +19,7 @@ export const config: Config = {
   bundles: [
     { components: ['easycredit-infopage', 'easycredit-faq', 'easycredit-accordion-item', 'easycredit-accordion'] },
     { components: ['easycredit-box-flash', 'easycredit-box-listing', 'easycredit-box-modal', 'easycredit-box-top'] },
-    { components: ['easycredit-widget', 'easycredit-checkout', 'easycredit-checkout-installments', 'easycredit-modal'] },
+    { components: ['easycredit-widget', 'easycredit-widget-xxl', 'easycredit-checkout', 'easycredit-checkout-installments', 'easycredit-modal'] },
     { components: ['easycredit-merchant-manager', 'easycredit-merchant-status-widget'] }
   ],
   globalStyle: 'src/globals/express-checkout-light.scss',
